@@ -98,6 +98,8 @@ mark{background:linear-gradient(transparent 8%,#f8dfa0 8%,#f8dfa0 92%,transparen
 .chk input:checked+span{color:#8b7d78;text-decoration:line-through}
 .path{display:grid;grid-template-columns:auto auto 1fr;gap:8px 16px;margin:6px 0 18px}.path i{font-style:normal;color:var(--wine2)}
 .fin{display:block;width:min(520px,88%);margin:34px -72px 0 auto}.q+.card{margin-top:16px}
+#snd{position:fixed;z-index:60;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:46px;height:46px;padding:0;border:1.5px solid #d3a243;border-radius:50%;background:rgba(74,7,17,.92);color:#fdf6e6;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(20,0,4,.35);-webkit-tap-highlight-color:transparent}
+#snd svg{width:23px;height:23px}#snd .on{display:none}#snd[aria-pressed=true] .on{display:inline}#snd[aria-pressed=true] .off{display:none}
 #pick{position:fixed;z-index:60;left:10px;top:10px;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(20,6,8,.72)}
 #pick a{min-width:38px;padding:7px 12px;border-radius:999px;color:#fdf6e6;text-decoration:none;text-align:center;font-size:15px;line-height:1.4}#pick a[aria-current]{background:#fdf6e6;color:var(--wine)}
 @media (max-width:700px){
@@ -296,6 +298,7 @@ mark{background:linear-gradient(transparent 8%,#f8dfa0 8%,#f8dfa0 92%,transparen
 <p>that's all! обнимаю вас &amp; желаю классных каникул и новых подписчиков<img class="e" src="e/1f979.png" alt="🥹"><img class="e" src="e/1fa77.png" alt="🩷"></p>
 <img class="fin" src="branch.webp" alt="" loading="lazy">
 </main>
+<button id="snd" type="button" aria-label="музыка" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.7l4.6 4.6M20.6 9.7L16 14.3"/></svg></button>
 <nav id="pick" aria-label="варианты заставки"></nav>
 <script>
 (function(){
@@ -319,12 +322,21 @@ mark{background:linear-gradient(transparent 8%,#f8dfa0 8%,#f8dfa0 92%,transparen
  if(v===3){lay();addEventListener('resize',lay)}
  var last=0;(function tick(ms){if(!run)return;if(ms-last>32||calm){last=ms;(v===3?gar:fir)(calm?0:ms/1000)}if(!calm||!ms)requestAnimationFrame(tick)})(0);
 
+ /* музыка: браузер разрешает звук только после касания, поэтому стартует с первого нажатия */
+ var snd=$('snd'),au=new Audio('golden.mp3'),want=true;au.loop=true;au.preload='auto';
+ try{want=localStorage.getItem('gw-sound')!=='off'}catch(e){}
+ var mark=function(){snd.setAttribute('aria-pressed',String(!au.paused))};['play','pause'].forEach(function(n){au.addEventListener(n,mark)});
+ function play(){if(want&&au.paused){var q=au.play();if(q&&q.catch)q.catch(function(){})}}
+ snd.addEventListener('click',function(e){e.stopPropagation();want=au.paused;try{localStorage.setItem('gw-sound',want?'on':'off')}catch(e){}want?play():au.pause()});
+ document.addEventListener('click',function(e){if(!snd.contains(e.target))play()});
+ document.addEventListener('visibilitychange',function(){if(document.hidden)au.pause();else if(au.currentTime>0)play()});
+
  /* шторы */
  var opened=false;function curtains(){if(opened)return;opened=true;st.classList.add('open');st.tabIndex=-1}
  st.addEventListener('click',curtains);
  var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
  var ready=Promise.all([].map.call(intro.querySelectorAll('img'),function(i){return i.decode?i.decode().catch(function(){}):0}).concat(document.fonts?document.fonts.ready:0));
- Promise.all([Promise.race([ready,wait(6000)]),wait(1500)]).then(curtains);
+ Promise.all([Promise.race([ready,wait(6000)]),wait(1500)]).then(function(){curtains();play()});
 
  /* письмо выезжает и становится страницей */
  var going=false;
