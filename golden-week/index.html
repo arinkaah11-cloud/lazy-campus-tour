@@ -42,8 +42,9 @@ img{max-width:100%;display:block}
 
 /* билетик с отсчётом */
 .tk{position:relative;display:block;container-type:inline-size;aspect-ratio:651/311}.tk>img{display:block;width:100%;height:100%}
-.tk i{position:absolute;top:15.5%;height:70%;width:18%;translate:-50% 0;display:grid;place-items:center;font:italic 500 19.5cqw/1 BM,serif;color:#55504d;background:linear-gradient(105deg,#a19c98 22%,#4b4744 40%,#8d8884 52%,#3f3b39 66%,#8a8581 82%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 .3cqw 0 rgba(255,252,246,.8)) drop-shadow(0 -.2cqw 0 rgba(40,30,25,.45))}
-.tk i:nth-of-type(1){left:25.6%}.tk i:nth-of-type(2){left:39.4%}.tk i:nth-of-type(3){left:60.8%}.tk i:nth-of-type(4){left:74.6%}
+.tk i{position:absolute;left:15%;right:15%;top:17%;height:62%;display:flex;align-items:center;justify-content:center;gap:3cqw;font-style:normal;color:#55504d;filter:drop-shadow(0 .3cqw 0 rgba(255,252,246,.8)) drop-shadow(0 -.2cqw 0 rgba(40,30,25,.45))}
+.tk i b,.tk i u{font-weight:500;text-decoration:none;background:linear-gradient(105deg,#a19c98 5%,#4b4744 35%,#8d8884 52%,#3f3b39 70%,#8a8581 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:0 1.2cqw}
+.tk i b{font:italic 500 25cqw/1.25 BM,serif}.tk i u{translate:0 1.6cqw;font:400 14cqw/1.25 Anticva,serif}.tk i u:empty{display:none}
 .tk em{position:absolute;left:0;right:0;top:74%;text-align:center;font:normal 400 5.6cqw/1 Anticva,serif;color:#5d0b18;white-space:nowrap}
 
 /* вариант 2: ёлка с игрушками */
@@ -132,7 +133,7 @@ mark{background:linear-gradient(transparent 8%,#f8dfa0 8%,#f8dfa0 92%,transparen
  <canvas class="ln" id="garland"></canvas>
  <div class="toy br l"><img src="branch.webp" alt=""></div><div class="toy br r"><img src="branch.webp" alt=""></div>
  <button class="env" id="env" aria-label="golden week — открыть письмо"><img class="back" src="env-back.webp" alt=""><span class="letter" id="letter"><span class="gold" id="gold"></span><span class="inside" id="inside"><b>ЗОЛОТАЯ НЕДЕЛЯ</b><span>что снимать на каникулах</span><span>что залетит в новом году</span><span>чек-лист по дням</span><span>и как при этом отдохнуть</span></span></span><img class="front" src="env-front.webp" alt=""></button>
- <div class="toy t4"><img src="star.webp" alt=""></div><div class="toy t5"><span class="tk" role="img" aria-label="отсчёт до нового года"><img src="ticket.webp" alt=""><i>0</i><i>0</i><i>0</i><i>0</i><em>ДО НОВОГО ГОДА</em></span></div>
+ <div class="toy t4"><img src="star.webp" alt=""></div><div class="toy t5"><span class="tk" role="img" aria-label="отсчёт до нового года"><img src="ticket.webp" alt=""><i><b></b><u></u></i><em>ДО НОВОГО ГОДА</em></span></div>
  <button class="tip" id="tip" type="button">нажмите на письмо <img src="e/1f3a0.png" alt=""></button>
  <button id="stage" aria-label="открыть шторы"><span class="half l"></span><span class="half r"></span><span class="sign"><img class="crest" src="crest.webp" alt=""><b>BLOG UNIVERSITY</b></span></button>
 </div>
@@ -231,7 +232,7 @@ mark{background:linear-gradient(transparent 8%,#f8dfa0 8%,#f8dfa0 92%,transparen
 <p class="note">:: <b>если вы про бьюти или еду:</b> яркий макияж &amp; подсчет калорий сейчас мимо. домашний уход, быстрый макияж на каждый день &amp; вкусные рецептики — 10/10 match</p>
 <p><b>зимний вайб в ленте — примеры:</b></p>
 <div class="pics feed"><img src="feed1.webp" width="460" height="875" alt="пример ленты" loading="lazy"><img src="feed2.webp" width="451" height="893" alt="пример ленты" loading="lazy"><img src="feed3.webp" width="455" height="893" alt="пример ленты" loading="lazy"></div>
-<div class="plate has" id="s4"><h2>4. ЧЕК-ЛИСТ</h2><span class="stk ticket"><span class="tk" role="img" aria-label="отсчёт до нового года"><img src="ticket.webp" alt=""><i>0</i><i>0</i><i>0</i><i>0</i><em>ДО НОВОГО ГОДА</em></span></span></div>
+<div class="plate has" id="s4"><h2>4. ЧЕК-ЛИСТ</h2><span class="stk ticket"><span class="tk" role="img" aria-label="отсчёт до нового года"><img src="ticket.webp" alt=""><i><b></b><u></u></i><em>ДО НОВОГО ГОДА</em></span></span></div>
 <div class="two">
 <div class="card "><h3>до 1 января</h3>
 <ul class="chk">
@@ -332,9 +333,9 @@ mark{background:linear-gradient(transparent 8%,#f8dfa0 8%,#f8dfa0 92%,transparen
  if(v===3){lay();addEventListener('resize',lay)}
  var last=0;(function tick(ms){if(!run)return;if(ms-last>32||calm){last=ms;(v===3?gar:fir)(calm?0:ms/1000)}if(!calm||!ms)requestAnimationFrame(tick)})(0);
 
- /* отсчёт до 1 января по времени на устройстве */
- (function clock(){var n=new Date(),y=n.getFullYear(),t=n.getMonth()===0?0:new Date(y+1,0,1)-n,m=Math.ceil(t/60000),h=Math.floor(m/60),s=h>99?'9959':('0'+h).slice(-2)+('0'+m%60).slice(-2);
-  [].forEach.call(document.querySelectorAll('.tk'),function(k){[].forEach.call(k.querySelectorAll('i'),function(e,i){if(e.textContent!==s[i])e.textContent=s[i]})});if(t)setTimeout(clock,1000)})();
+ /* сколько дней до 1 января по календарю устройства; в январе — поздравление */
+ (function days(){var n=new Date(),y=n.getFullYear(),jan=n.getMonth()===0,d=Math.round((Date.UTC(y+1,0,1)-Date.UTC(y,n.getMonth(),n.getDate()))/864e5),a=d%10,c=d%100,w=a===1&&c!==11?'ДЕНЬ':a>1&&a<5&&(c<12||c>14)?'ДНЯ':'ДНЕЙ';
+  [].forEach.call(document.querySelectorAll('.tk'),function(k){k.querySelector('b').textContent=jan?y:d;k.querySelector('u').textContent=jan?'':w;k.querySelector('em').textContent=jan?'С НОВЫМ ГОДОМ':'ДО НОВОГО ГОДА'});setTimeout(days,60000)})();
 
  /* музыка: браузер разрешает звук только после касания, поэтому стартует с первого нажатия */
  var snd=$('snd'),au=new Audio('golden.mp3'),want=true;au.loop=true;au.preload='auto';
