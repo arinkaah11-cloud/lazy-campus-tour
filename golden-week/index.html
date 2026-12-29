@@ -338,7 +338,7 @@ mark{background:linear-gradient(transparent 8%,#f8dfa0 8%,#f8dfa0 92%,transparen
   [].forEach.call(document.querySelectorAll('.tk'),function(k){k.querySelector('b').textContent=jan?y:d;k.querySelector('u').textContent=jan?'':w;k.querySelector('em').textContent=jan?'С НОВЫМ ГОДОМ':'ДО НОВОГО ГОДА'});setTimeout(days,60000)})();
 
  /* музыка: браузер разрешает звук только после касания, поэтому стартует с первого нажатия */
- var snd=$('snd'),au=new Audio('golden.mp3'),want=true;au.loop=true;au.preload='auto';
+ var snd=$('snd'),au=new Audio('golden.mp3'),want=true;au.loop=true;au.preload='auto';var rustle=new Audio('paper.mp3');rustle.preload='auto';
  try{want=localStorage.getItem('gw-sound')!=='off'}catch(e){}
  var mark=function(){snd.setAttribute('aria-pressed',String(!au.paused))};['play','pause'].forEach(function(n){au.addEventListener(n,mark)});
  function play(){if(want&&au.paused){var q=au.play();if(q&&q.catch)q.catch(function(){})}}
@@ -358,7 +358,7 @@ mark{background:linear-gradient(transparent 8%,#f8dfa0 8%,#f8dfa0 92%,transparen
  function show(){run=false;intro.remove();scrollTo(0,0);$('top').focus({preventScroll:true})}
  $('tip').addEventListener('click',function(){env.click()});
  env.addEventListener('click',function(){
-  if(going)return;going=true;$('tip').style.opacity=0;$('tip').style.pointerEvents='none';
+  if(going)return;going=true;if(want){var q=rustle.play();if(q&&q.catch)q.catch(function(){})}$('tip').style.opacity=0;$('tip').style.pointerEvents='none';
   if(calm||!letter.animate){body.classList.remove('shut');show();return}
   var h=letter.offsetHeight,up=-h*.8;
   var txt=$('inside');txt.animate([{opacity:0},{opacity:1}],{duration:400,delay:200,fill:'both'});
