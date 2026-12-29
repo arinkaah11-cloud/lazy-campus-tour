@@ -34,7 +34,7 @@ img{max-width:100%;display:block}
 .head .gold{top:26px;width:min(470px,82vw);z-index:2;filter:drop-shadow(0 0 1px rgba(30,16,0,.9)) drop-shadow(0 6px 14px rgba(0,0,0,.65))}
 .head .gold::before{background-image:linear-gradient(100deg,#c9922f 0,#f0cb72 18%,#fff0bd 31%,#dba844 44%,#c68f2c 58%,#f3cf78 72%,#fff3c8 80%,#cf9a38 100%)}
 @keyframes shine{to{background-position:100% 0}}
-.tip{position:absolute;z-index:6;left:50%;width:max-content;bottom:max(18px,3svh);transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:12px 24px 12px 26px;border:0;border-radius:999px;background:linear-gradient(100deg,#f0cb72,#fff0bd 45%,#e6b955);color:#4a0711;font:650 17px/1.3 Inter,sans-serif;white-space:nowrap;cursor:pointer;transition:opacity .3s;animation:glow 1.7s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.tip{position:absolute;z-index:6;left:50%;width:max-content;bottom:max(18px,3svh);transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:13px 32px 13px 36px;border:0;border-radius:999px;background:linear-gradient(100deg,#f0cb72,#fff0bd 45%,#e6b955);color:#4a0711;font:650 20px/1.3 Inter,sans-serif;white-space:nowrap;cursor:pointer;transition:opacity .3s;animation:glow 1.7s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
 .tip img{width:27px;height:27px}
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,214,120,.75),0 0 16px 2px rgba(255,205,100,.45)}50%{box-shadow:0 0 0 11px rgba(255,214,120,0),0 0 38px 12px rgba(255,205,100,.85)}}
 .inside{position:absolute;left:9%;right:9%;top:45%;opacity:0;color:#4a0711;text-align:center;font:500 3.5cqw/1.5 Inter,sans-serif}.inside b{display:block;margin-bottom:.35em;font:400 6.6cqw/1.1 Anticva,serif}.inside span{display:block}
@@ -134,7 +134,7 @@ mark{background:linear-gradient(transparent 8%,#f8dfa0 8%,#f8dfa0 92%,transparen
  <div class="toy br l"><img src="branch.webp" alt=""></div><div class="toy br r"><img src="branch.webp" alt=""></div>
  <button class="env" id="env" aria-label="golden week — открыть письмо"><img class="back" src="env-back.webp" alt=""><span class="letter" id="letter"><span class="gold" id="gold"></span><span class="inside" id="inside"><b>ЗОЛОТАЯ НЕДЕЛЯ</b><span>что снимать на каникулах</span><span>что залетит в новом году</span><span>чек-лист по дням</span><span>и как при этом отдохнуть</span></span></span><img class="front" src="env-front.webp" alt=""></button>
  <div class="toy t4"><img src="star.webp" alt=""></div><div class="toy t5"><span class="tk" role="img" aria-label="отсчёт до нового года"><img src="ticket.webp" alt=""><i><b></b><u></u></i><em>ДО НОВОГО ГОДА</em></span></div>
- <button class="tip" id="tip" type="button">нажмите на письмо <img src="e/1f3a0.png" alt=""></button>
+ <button class="tip" id="tip" type="button" aria-label="нажми, чтобы открыть письмо">нажми <img src="e/1f3a0.png" alt=""></button>
  <button id="stage" aria-label="открыть шторы"><span class="half l"></span><span class="half r"></span><span class="sign"><img class="crest" src="crest.webp" alt=""><b>BLOG UNIVERSITY</b></span></button>
 </div>
 <header class="head" aria-hidden="true"><span class="gold"></span></header>
